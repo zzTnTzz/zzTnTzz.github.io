@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101317">
+  <meta name="description" content="TNT — Ph.D. Student in Software Engineering at Northwest University. Research interests: 3D Reconstruction and Inverse Rendering.">
+  <title>TNT | Academic Homepage</title>
+  <style>
+    :root {
+      --bg: #101317;
+      --panel: #171c22;
+      --panel-soft: rgba(18, 23, 29, .88);
+      --text: #edf1f5;
+      --muted: #aab4bf;
+      --line: rgba(210, 222, 235, .13);
+      --accent: #9bb8d2;
+      --accent-strong: #c2d5e6;
+      --max-width: 1060px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    .hero {
+      min-height: 590px;
+      height: 82vh;
+      max-height: 820px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(8, 12, 17, .72), rgba(8, 12, 17, .24) 58%, rgba(8, 12, 17, .46)),
+        linear-gradient(0deg, rgba(10, 14, 18, .86), rgba(10, 14, 18, .10) 58%, rgba(10, 14, 18, .32)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=85");
+      background-size: cover;
+      background-position: center 52%;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 150px;
+      background: linear-gradient(transparent, var(--bg));
+      pointer-events: none;
+    }
+    .topbar {
+      position: relative;
+      z-index: 2;
+      width: min(calc(100% - 56px), 1280px);
+      margin: 0 auto;
+      padding: 26px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(255,255,255,.92);
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: .18em;
+      text-decoration: none;
+    }
+    .nav {
+      display: flex;
+      gap: 28px;
+    }
+    .nav a {
+      color: rgba(255,255,255,.82);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav a:hover { color: #fff; }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(calc(100% - 56px), var(--max-width));
+      margin: auto;
+      padding: 40px 0 105px;
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .avatar-wrap {
+      flex: 0 0 auto;
+      width: 142px;
+      height: 142px;
+      padding: 5px;
+      border: 1px solid rgba(255,255,255,.68);
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      box-shadow: 0 12px 42px rgba(0,0,0,.28);
+    }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #252b32;
+    }
+    .hero-copy h1 {
+      margin: 0 0 8px;
+      color: #fff;
+      font-size: clamp(48px, 7vw, 76px);
+      line-height: 1.05;
+      letter-spacing: .035em;
+      font-weight: 650;
+    }
+    .hero-copy p {
+      margin: 0;
+      color: rgba(255,255,255,.91);
+      font-size: clamp(15px, 2vw, 19px);
+      letter-spacing: .015em;
+    }
+    .hero-copy .affiliation {
+      margin-top: 8px;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+    }
+
+    main {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: -10px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+    .motto {
+      margin: 0 auto 42px;
+      padding: 22px 24px 25px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .motto-label {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .motto blockquote {
+      margin: 0;
+      color: #f0f3f6;
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: clamp(19px, 3vw, 25px);
+      letter-spacing: .08em;
+    }
+
+    .section {
+      padding: 30px 34px 32px;
+      margin: 0 0 20px;
+      background: linear-gradient(145deg, rgba(25,31,38,.96), rgba(18,23,29,.96));
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      box-shadow: 0 14px 38px rgba(0,0,0,.12);
+    }
+    .section h2 {
+      margin: 0 0 20px;
+      color: #f3f5f7;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: .015em;
+    }
+    .section h2::after {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 2px;
+      margin-top: 10px;
+      background: var(--accent);
+      opacity: .85;
+    }
+    .section p {
+      margin: 0 0 12px;
+      color: #c4cbd3;
+      font-size: 15px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+
+    .publication-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: paper;
+    }
+    .publication-list li {
+      counter-increment: paper;
+      position: relative;
+      padding: 4px 0 17px 48px;
+      color: #e6ebf0;
+      font-size: 15px;
+      border-bottom: 1px solid rgba(210,222,235,.09);
+    }
+    .publication-list li + li { padding-top: 17px; }
+    .publication-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .publication-list li::before {
+      content: "0" counter(paper);
+      position: absolute;
+      left: 0;
+      top: 5px;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: .08em;
+      font-weight: 700;
+    }
+    .publication-list li + li::before { top: 18px; }
+    .paper-meta {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .interest-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .interest-list li {
+      padding: 7px 14px;
+      color: #d7e2ec;
+      border: 1px solid rgba(155,184,210,.27);
+      border-radius: 3px;
+      background: rgba(155,184,210,.07);
+      font-size: 13px;
+      letter-spacing: .015em;
+    }
+
+    footer {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+      padding: 24px 0 34px;
+      color: #7f8a96;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    @media (max-width: 650px) {
+      .hero {
+        min-height: 560px;
+        height: 72vh;
+        background-position: 58% center;
+      }
+      .topbar {
+        width: calc(100% - 36px);
+        padding-top: 20px;
+      }
+      .nav { gap: 13px; font-size: 10px; }
+      .hero-inner {
+        width: calc(100% - 40px);
+        padding-bottom: 105px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .avatar-wrap { width: 108px; height: 108px; }
+      .hero-copy h1 { font-size: 54px; }
+      main { width: calc(100% - 28px); }
+      .section { padding: 24px 21px 26px; }
+      .section h2 { font-size: 19px; }
+      .section p, .publication-list li { font-size: 14px; }
+      .publication-list li { padding-left: 39px; }
+      footer { width: calc(100% - 28px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="home">
+    <div class="topbar">
+      <a class="brand" href="#home">TNT</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#introduction">Introduction</a>
+        <a href="#publications">Publications</a>
+        <a href="#research">Research</a>
+      </nav>
+    </div>
+
+    <div class="hero-inner">
+      <div class="avatar-wrap">
+        <img src="https://github.com/zzTNTzz.png?size=320" alt="TNT profile avatar">
+      </div>
+      <div class="hero-copy">
+        <h1>TNT</h1>
+        <p>Ph.D. Student | Computer Graphics &amp; Computer Vision</p>
+        <p class="affiliation">Software Engineering · Northwest University</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="motto" aria-label="Motto">
+      <p class="motto-label">Motto</p>
+      <blockquote>到底挨多少打，才能成角？</blockquote>
+    </section>
+
+    <section class="section" id="introduction">
+      <h2>Introduction</h2>
+      <p>
+        I am currently pursuing my Ph.D. in Software Engineering at
+        <strong>Northwest University</strong>, where I also completed my
+        master's studies. I received my bachelor's degree in Software
+        Engineering from <strong>Xi'an Polytechnic University</strong>.
+      </p>
+      <p>
+        My research interests primarily focus on
+        <strong>3D Reconstruction</strong> and <strong>Inverse Rendering</strong>.
+      </p>
+    </section>
+
+    <section class="section" id="publications">
+      <h2>Publications</h2>
+      <ol class="publication-list">
+        <li>
+          Realistic Mobile Augmented Reality Based on Hardware-Accelerated Ray Tracing.
+        </li>
+        <li>
+          GHPT: Real-Time Relightable Gaussian Splatting Using Hybrid Path Tracing.
+          <span class="paper-meta">CVPR 2026 · Co-first Author</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="research">
+      <h2>Research Interests</h2>
+      <ul class="interest-list">
+        <li>3D Reconstruction</li>
+        <li>Inverse Rendering</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    © TNT · Personal Academic Homepage
+  </footer>
+</body>
+</html>
