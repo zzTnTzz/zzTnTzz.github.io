@@ -97,6 +97,10 @@
       align-items: center;
       gap: 34px;
     }
+    .hero-copy {
+      display: flex;
+      align-items: center;
+    }
     .avatar-wrap {
       flex: 0 0 auto;
       width: 142px;
@@ -123,46 +127,13 @@
       letter-spacing: .035em;
       font-weight: 650;
     }
-    .hero-copy p {
-      margin: 0;
-      color: rgba(255,255,255,.91);
-      font-size: clamp(15px, 2vw, 19px);
-      letter-spacing: .015em;
-    }
-    .hero-copy .affiliation {
-      margin-top: 8px;
-      color: rgba(255,255,255,.72);
-      font-size: 14px;
-    }
-
+    
     main {
       width: min(calc(100% - 40px), var(--max-width));
       margin: -10px auto 0;
       position: relative;
       z-index: 2;
     }
-    .motto {
-      margin: 0 auto 42px;
-      padding: 22px 24px 25px;
-      text-align: center;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .motto-label {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-    .motto blockquote {
-      margin: 0;
-      color: #f0f3f6;
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-      font-size: clamp(19px, 3vw, 25px);
-      letter-spacing: .08em;
-    }
-
     .section {
       padding: 30px 34px 32px;
       margin: 0 0 20px;
@@ -225,8 +196,8 @@
     }
     .publication-list li + li::before { top: 18px; }
     .paper-meta {
-      display: block;
-      margin-top: 5px;
+      display: inline;
+      margin-left: 8px;
       color: var(--muted);
       font-size: 13px;
     }
@@ -305,18 +276,11 @@
       </div>
       <div class="hero-copy">
         <h1>TNT</h1>
-        <p>Ph.D. Student | Computer Graphics &amp; Computer Vision</p>
-        <p class="affiliation">Software Engineering · Northwest University</p>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="motto" aria-label="Motto">
-      <p class="motto-label">Motto</p>
-      <blockquote>到底挨多少打，才能成角？</blockquote>
-    </section>
-
     <section class="section" id="introduction">
       <h2>Introduction</h2>
       <p>
@@ -336,6 +300,7 @@
       <ol class="publication-list">
         <li>
           Realistic Mobile Augmented Reality Based on Hardware-Accelerated Ray Tracing.
+          <span class="paper-meta"><em>Computers &amp; Graphics</em></span>
         </li>
         <li>
           GHPT: Real-Time Relightable Gaussian Splatting Using Hybrid Path Tracing.
